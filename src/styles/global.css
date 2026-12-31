@@ -1,0 +1,1085 @@
+/* ============================================================
+   MY LOVE — A DIGITAL LOVE LETTER
+   Handmade vintage gift aesthetic: cream cotton paper, peach wash,
+   pressed rose accents, deep burgundy & warm brown ink.
+   ============================================================ */
+
+:root {
+  --bg-cream: #FBEFD5;
+  --bg-peach: #E8C9AE;
+  --paper-light: #FFF5E8;
+  --paper-blush: #F3DADA;
+  --ink-red: #8E1F2C;
+  --ink-brown: #5A3E36;
+  --ink-brown-soft: #75564C;
+  --pin-green: #2F6B45;
+  --highlight-pink: #B83D5B;
+  --highlight-green: #2F6B45;
+  --highlight-gold: #9A6713;
+  --rule-ink: rgba(90, 62, 54, 0.14);
+  --shadow-paper: 0 18px 40px -18px rgba(90, 62, 54, 0.24), 0 4px 12px -4px rgba(90, 62, 54, 0.12);
+  --shadow-soft: 0 10px 24px -10px rgba(90, 62, 54, 0.2), 0 2px 6px rgba(90, 62, 54, 0.08);
+  --shadow-polaroid: 0 14px 28px -12px rgba(74, 48, 40, 0.28), 0 3px 8px rgba(74, 48, 40, 0.12);
+  --font-display: 'Dancing Script', 'Georgia', cursive;
+  --font-hand: 'Caveat', 'Georgia', cursive;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink-brown);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--ink-brown);
+  background: radial-gradient(circle at 50% 42%, var(--bg-cream) 0%, #F4D8B9 56%, var(--bg-peach) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(142, 31, 44, 0.18);
+  color: var(--ink-red);
+}
+
+/* Custom subtle scrollbars matching palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 62, 54, 0.25);
+  border-radius: 999px;
+  border: 2px solid var(--bg-cream);
+}
+
+/* Subtle paper grain overlay across entire experience */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Global focus ring */
+:focus-visible {
+  outline: 2px solid var(--ink-red);
+  outline-offset: 4px;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Shared paper card surface */
+.paper-card {
+  position: relative;
+  background: linear-gradient(155deg, var(--paper-light) 0%, #FBEAE2 58%, var(--paper-blush) 100%);
+  border: 1px solid rgba(142, 31, 44, 0.11);
+  border-radius: 16px;
+  box-shadow: var(--shadow-paper);
+}
+
+.paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(90, 62, 54, 0.13);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Typography helpers */
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-red);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.hand-text {
+  font-family: var(--font-hand);
+  color: var(--ink-brown);
+}
+
+/* Highlight words in quote */
+.hl-word {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  padding: 0 2px;
+}
+.hl-pink {
+  color: var(--highlight-pink);
+  text-decoration: underline wavy rgba(184, 61, 91, 0.35);
+  text-underline-offset: 4px;
+}
+.hl-green {
+  color: var(--highlight-green);
+  text-decoration: underline wavy rgba(47, 107, 69, 0.38);
+  text-underline-offset: 4px;
+}
+.hl-gold {
+  color: var(--highlight-gold);
+  text-decoration: underline wavy rgba(154, 103, 19, 0.38);
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   Music Toggle
+   ============================================================ */
+.music-toggle {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 120;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 245, 232, 0.88);
+  border: 1px solid rgba(142, 31, 44, 0.2);
+  color: var(--ink-red);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 180ms var(--ease-out), background-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .music-toggle:hover {
+    background: var(--paper-light);
+    transform: translateY(-1px);
+  }
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   Stage 1: Rose Wall Opening
+   ============================================================ */
+.rose-wall-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: #FAF2EB;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rose-wall-overlay.is-transparent {
+  background: transparent;
+  pointer-events: none;
+}
+
+.tap-prompt {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 32px;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+}
+
+.gift-box-wrap {
+  width: clamp(180px, 44vw, 240px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.gift-box-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tap-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2.1rem, 6vw, 2.75rem);
+  font-weight: 700;
+  color: var(--ink-red);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.tap-hint {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+  color: var(--ink-brown-soft);
+  margin: 0;
+  opacity: 0.85;
+}
+
+.curtain-half {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 52vw;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain-left {
+  left: 0;
+}
+
+.curtain-right {
+  right: 0;
+}
+
+.curtain-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #F8DCE0 0%, #F4D1C7 50%, #EFC7BE 100%);
+  box-shadow: 0 0 28px rgba(142, 31, 44, 0.16);
+  overflow: hidden;
+}
+
+.rose-wall-bg-img {
+  position: absolute;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rose-wall-bg-img--left {
+  left: 0;
+}
+
+.rose-wall-bg-img--right {
+  right: 0;
+}
+
+.curtain-soft-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(250, 242, 235, 0.92) 0%, rgba(246, 224, 218, 0.92) 100%);
+  pointer-events: none;
+}
+
+.curtain-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%;
+}
+
+.curtain-right .curtain-inner {
+  left: auto;
+  right: 0;
+}
+
+.rose-tile-img {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(90, 62, 54, 0.14));
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Stage 2: Welcome (Vertical Scroll)
+   ============================================================ */
+.welcome-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  padding: 64px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: clip;
+}
+
+.dried-rose-corner {
+  position: absolute;
+  top: -8px;
+  left: -10px;
+  width: clamp(132px, 28vw, 210px);
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+  z-index: 1;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.welcome-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(56px, 10vh, 96px);
+  gap: 10px;
+}
+
+.welcome-heading {
+  font-size: clamp(2.8rem, 9vw, 4.75rem);
+  letter-spacing: -0.01em;
+}
+
+.welcome-subtext {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  color: var(--ink-brown-soft);
+  margin: 0;
+  max-width: 32ch;
+}
+
+.couple-sketch-wrap {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.couple-sketch-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.05rem;
+  color: var(--ink-brown-soft);
+  margin-top: 8px;
+}
+
+.quote-card {
+  width: 100%;
+  max-width: 540px;
+  padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 44px);
+  text-align: center;
+}
+
+.quote-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.5;
+  color: var(--ink-brown);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.quote-divider {
+  width: 56px;
+  height: 1px;
+  background: rgba(142, 31, 44, 0.25);
+  margin: 0 auto 20px;
+}
+
+/* ============================================================
+   Stage 3: Lock Screen (End of Welcome Scroll)
+   ============================================================ */
+.lock-section {
+  width: 100%;
+  min-height: 55svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 64px;
+}
+
+.lock-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: transparent;
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lock-button:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+.lock-button:active {
+  transform: scale(0.95);
+}
+
+.lock-caption {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--ink-brown-soft);
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   Stage 4: Passkey Dialog
+   ============================================================ */
+.passkey-dialog {
+  width: min(92vw, 360px);
+  max-height: 92svh;
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--paper-light) 0%, #F8E5DF 100%);
+  box-shadow: 0 28px 60px -16px rgba(74, 42, 36, 0.36);
+  color: var(--ink-brown);
+  overflow: auto;
+}
+
+.passkey-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.passkey-dialog::backdrop {
+  background: rgba(68, 42, 36, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.passkey-inner {
+  position: relative;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.dialog-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-brown-soft);
+  background: rgba(90, 62, 54, 0.06);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .dialog-close-btn:hover {
+    background: rgba(142, 31, 44, 0.12);
+    color: var(--ink-red);
+  }
+}
+
+.dialog-close-btn:active {
+  transform: scale(0.94);
+}
+
+.passkey-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(142, 31, 44, 0.09);
+  color: var(--ink-red);
+}
+
+.passkey-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-red);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 4px;
+  height: 24px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid var(--pin-green);
+  background: transparent;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+
+.pin-dot.is-filled {
+  background: var(--pin-green);
+  transform: scale(1.12);
+}
+
+.passkey-feedback {
+  min-height: 24px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink-red);
+  margin: 0;
+  text-align: center;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: 12px 16px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.keypad-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-brown);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(90, 62, 54, 0.14);
+  box-shadow: 0 4px 10px -4px rgba(90, 62, 54, 0.16);
+  transition: transform 120ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .keypad-btn:hover:not(:disabled) {
+    background: #FFFFFF;
+    border-color: rgba(142, 31, 44, 0.28);
+  }
+}
+
+.keypad-btn:active:not(:disabled) {
+  transform: scale(0.92);
+  background: var(--paper-blush);
+}
+
+.keypad-btn--clear {
+  font-size: 1.05rem;
+  color: var(--ink-red);
+  background: rgba(142, 31, 44, 0.06);
+  border-color: rgba(142, 31, 44, 0.16);
+}
+
+.keypad-spacer {
+  width: 64px;
+  height: 64px;
+}
+
+/* ============================================================
+   Rose Loader Transition
+   ============================================================ */
+.rose-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at 50% 45%, var(--bg-cream) 0%, #F4D8B9 56%, var(--bg-peach) 100%);
+}
+
+.rose-loader-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.rose-loader-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+.rose-loader-label {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-brown-soft);
+  margin: 0;
+}
+
+/* ============================================================
+   Stage 5: Memories (Polaroid Collage)
+   ============================================================ */
+.memories-page {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  padding: 24px 16px 88px;
+  overflow-x: clip;
+}
+
+.back-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-red);
+  background: rgba(255, 245, 232, 0.9);
+  border: 1px solid rgba(142, 31, 44, 0.2);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .back-btn:hover {
+    background: var(--paper-light);
+    transform: translateY(-1px);
+  }
+}
+
+.back-btn:active {
+  transform: scale(0.96);
+}
+
+.collage-section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.collage-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  align-items: center;
+  justify-items: center;
+  padding: 12px 4px 24px;
+}
+
+@media (min-width: 640px) {
+  .collage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .collage-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px 12px;
+    padding: 20px 12px 36px;
+  }
+}
+
+.polaroid-card {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  padding: 10px 10px 28px;
+  background: #FFFCF7;
+  border-radius: 4px;
+  box-shadow: var(--shadow-polaroid);
+  border: 1px solid rgba(90, 62, 54, 0.08);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), z-index 0s;
+  transform-origin: center center;
+}
+
+.polaroid-card--sm {
+  max-width: 184px;
+}
+.polaroid-card--md {
+  max-width: 204px;
+}
+.polaroid-card--lg {
+  max-width: 228px;
+}
+
+@media (hover: hover) {
+  .polaroid-card:hover {
+    z-index: 12;
+    box-shadow: 0 22px 40px -14px rgba(74, 48, 40, 0.34), 0 6px 14px rgba(74, 48, 40, 0.14);
+  }
+}
+
+.polaroid-card:active {
+  transform: scale(0.97) rotate(0deg) !important;
+}
+
+/* Tiny masking-tape strip at top of polaroid */
+.polaroid-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 44px;
+  height: 16px;
+  background: rgba(247, 232, 200, 0.72);
+  border: 1px solid rgba(154, 103, 19, 0.12);
+  box-shadow: 0 1px 3px rgba(90, 62, 54, 0.1);
+  pointer-events: none;
+}
+
+.polaroid-frame {
+  width: 100%;
+  overflow: hidden;
+  background: #F4E6DA;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(155deg, #FBF0E4 0%, #F2DCD5 100%);
+  color: rgba(142, 31, 44, 0.45);
+  padding: 12px;
+  text-align: center;
+}
+
+.polaroid-placeholder-num {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  color: rgba(90, 62, 54, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Photo Modal (Lightbox)
+   ============================================================ */
+.photo-modal-dialog {
+  max-width: min(92vw, 680px);
+  max-height: 92svh;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  overflow: visible;
+}
+
+.photo-modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.photo-modal-dialog::backdrop {
+  background: rgba(54, 34, 29, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.photo-modal-polaroid {
+  position: relative;
+  background: #FFFCF7;
+  padding: 16px 16px 40px;
+  border-radius: 6px;
+  box-shadow: 0 28px 64px -12px rgba(24, 12, 10, 0.55);
+  max-width: min(90vw, 600px);
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-light);
+  color: var(--ink-red);
+  border: 1px solid rgba(142, 31, 44, 0.22);
+  box-shadow: var(--shadow-soft);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+@media (max-width: 480px) {
+  .photo-modal-close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (hover: hover) {
+  .photo-modal-close:hover {
+    background: #FFFFFF;
+    transform: scale(1.05);
+  }
+}
+
+.photo-modal-media {
+  max-width: min(84vw, 580px);
+  max-height: 74svh;
+  background: #F4E6DA;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+}
+
+.photo-modal-img {
+  width: auto;
+  height: auto;
+  max-width: min(84vw, 580px);
+  max-height: 74svh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ============================================================
+   Stage 6: Love Letter (Lined Stationery Paper)
+   ============================================================ */
+.letter-section {
+  width: 100%;
+  max-width: 680px;
+  margin: 52px auto 0;
+  padding: 0 8px;
+}
+
+.lined-letter-card {
+  position: relative;
+  padding: clamp(32px, 6vw, 52px) clamp(26px, 6vw, 56px);
+  border-radius: 6px;
+  background-color: #FAF0E6;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(142, 31, 44, 0.085) 39px,
+      rgba(142, 31, 44, 0.085) 40px
+    ),
+    linear-gradient(170deg, var(--paper-light) 0%, #F8E5DF 65%, var(--paper-blush) 100%);
+  background-position: 0 28px, 0 0;
+  box-shadow: 0 22px 46px -18px rgba(74, 42, 36, 0.28), 0 4px 14px -4px rgba(74, 42, 36, 0.12);
+  border: 1px solid rgba(142, 31, 44, 0.08);
+}
+
+.letter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.skip-btn {
+  flex-shrink: 0;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-red);
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 31, 44, 0.22);
+  background: rgba(255, 245, 232, 0.85);
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .skip-btn:hover {
+    background: var(--paper-light);
+  }
+}
+
+.skip-btn:active {
+  transform: scale(0.95);
+}
+
+.letter-body {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 4vw, 1.62rem);
+  line-height: 40px;
+  color: var(--ink-brown);
+  margin: 0;
+  min-height: 240px;
+  white-space: pre-wrap;
+}
+
+.letter-greeting-inline {
+  color: var(--ink-brown);
+  font-weight: 600;
+}
+
+.letter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: var(--ink-red);
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  animation: blink-caret 0.85s steps(1) infinite;
+}
+
+@keyframes blink-caret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-cursor {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Stage 7: Ending
+   ============================================================ */
+.ending-section {
+  width: 100%;
+  max-width: 640px;
+  margin: 80px auto 32px;
+  padding: 24px 16px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ending-heart {
+  color: var(--ink-red);
+  margin-bottom: 4px;
+}
+
+.ending-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7.5vw, 3.8rem);
+  font-weight: 700;
+  color: var(--ink-red);
+  margin: 0;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.ending-signature {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  color: var(--ink-brown-soft);
+  margin: 4px 0 0;
+}
+
+/* ============================================================
+   Reduced motion safety
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rose-tile,
+  .polaroid-card,
+  .lock-button,
+  .music-toggle,
+  .back-btn {
+    transition-duration: 120ms;
+  }
+}
